@@ -62,6 +62,7 @@ class PostController extends Controller
             $post_data['image'] = $request->file('image')->store('images/posts');
         }
 
+        $post_data['user_id'] = auth()->id();
         $post = Post::create($post_data);
 
         if ($request->has('tags')) {

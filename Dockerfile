@@ -20,6 +20,7 @@ RUN cp .env.example .env \
     && sed -i 's/DB_CONNECTION=mysql/DB_CONNECTION=sqlite/g' .env \
     && sed -i '/DB_HOST=/d;/DB_PORT=/d;/DB_DATABASE=/d;/DB_USERNAME=/d;/DB_PASSWORD=/d' .env \
     && touch database/database.sqlite \
+    && printf "\nFILESYSTEM_DISK=public\nLOG_CHANNEL=stderr\n" >> .env \
     && php artisan key:generate --force
 
 EXPOSE 10000

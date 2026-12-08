@@ -72,6 +72,7 @@
             @endcan
         </nav>
 
+        <a href="{{ url('/') }}" class="flex items-center text-white opacity-80 hover:opacity-100 py-3 pl-6 nav-item"><i class="fas fa-globe mr-3"></i> View Website</a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button

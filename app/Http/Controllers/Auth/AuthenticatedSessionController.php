@@ -32,7 +32,10 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/');
+        $u = $request->user();
+        $role = strtolower((string) ($u->role->name ?? $u->role ?? ""));
+        $isStaff = in_array($role, ["admin", "writer"]) || in_array($u->role_id ?? null, [1, 2]) || ($u->is_admin ?? false);
+        return redirect()->intended($isStaff ? "/admin" : "/");
     }
 
     /**
